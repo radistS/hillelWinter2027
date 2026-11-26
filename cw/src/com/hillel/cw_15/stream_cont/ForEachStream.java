@@ -1,0 +1,60 @@
+package com.hillel.cw_15.stream_cont;
+
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public class ForEachStream {
+    public static void main(String[] args) {
+        Stream.of(1,3,4,2,9,5,6,1,51,3,4,2,9,5,6,1,53,4,2,9,5,6,1,51,3,4,2,9,5,6,1,5)
+//                .parallel()
+//                .sequential()
+                .forEach(e -> System.out.print(e + " "));
+
+        System.out.println();
+
+        Stream.of(1,3,4,2,9,5,6,1,51,3,4,2,9,5,6,1,53,4,2,9,5,6,1,51,3,4,2,9,5,6,1,5)
+                .parallel()
+                .forEachOrdered(e -> System.out.print(e + " "));
+
+        System.out.println();
+
+        Stream.of(1,3,4,2,9,5,6,1,51,3,4,2,9,5,6,1,53,4,2,9,5,6,1,51,3,4,2,9,5,6,1,5)
+            .parallel()
+            .sorted()
+            .forEachOrdered(e -> System.out.print(e + " "));
+
+        System.out.println();
+        List<Integer> collect = Stream.of(1, 3, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 53, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 5)
+                .parallel()
+            .toList(); //collect(Collectors.toList());
+
+//        collect.add(101); //ImmutableCollections
+
+        collect.forEach(e -> System.out.print(e + " "));
+
+        System.out.println();
+        List<Integer> collec1 = Stream.of(1, 3, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 53, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 5)
+            .parallel()
+            .collect(Collectors.toList());
+
+        collec1.add(101); //MutableCollections
+
+        System.out.println();
+        Set<Integer> collect1 = Stream.of(1, 3, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 53, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 5)
+//                .collect(Collectors.toSet());
+                .collect(Collectors.toSet());
+
+        collect1.forEach(e -> System.out.print(e + " "));
+
+        System.out.println(collect1.getClass().getCanonicalName());
+
+        String str = Stream.of(1, 3, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 53, 4, 2, 9, 5, 6, 1, 51, 3, 4, 2, 9, 5, 6, 1, 5)
+            .map(String::valueOf)
+            .collect(Collectors.joining("-",  "<", ">"));
+        System.out.println();
+        System.out.println(str);
+
+    }
+}
