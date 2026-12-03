@@ -1,0 +1,15 @@
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/model/HandTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/model/PlayerTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/ui/ConsoleInputTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/game/PlayerTurnTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/dealer/RandomDealerStrategyTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/game/GameRoundTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/model/GameStatisticsTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/TestCards.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/rules/DefaultResultEvaluatorTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/ui/ConsoleOutputTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/game/GameSessionTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/deck/ShuffledDeckFactoryTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/rules/BlackJackScoreCalculatorTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/deck/ShoeDeckTest.java
+/Users/oleksandrstepurko/IdeaProjects/hillelWinter2027/projects/BlackJack/src/test/java/com/game/bj/model/CardTest.java

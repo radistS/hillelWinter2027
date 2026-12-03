@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="uk"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DefaultResultEvaluator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BlackJack</a> &gt; <a href="index.source.html" class="el_package">com.game.bj.rules</a> &gt; <span class="el_source">DefaultResultEvaluator.java</span></div><h1>DefaultResultEvaluator.java</h1><pre class="source lang-java linenums">package com.game.bj.rules;
+
+import static com.game.bj.config.GameRules.BLACKJACK;
+
+import com.game.bj.model.GameResult;
+
+<span class="fc" id="L7">public class DefaultResultEvaluator implements ResultEvaluator {</span>
+
+    @Override
+    public GameResult evaluate(int playerScore, int computerScore) {
+<span class="fc" id="L11">        boolean playerBust = isBust(playerScore);</span>
+<span class="fc" id="L12">        boolean computerBust = isBust(computerScore);</span>
+
+<span class="fc bfc" id="L14" title="All 4 branches covered.">        if (playerBust &amp;&amp; computerBust) {</span>
+<span class="fc" id="L15">            return GameResult.LOSE;</span>
+        }
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        if (computerBust) {</span>
+<span class="fc" id="L18">            return GameResult.PLAYER;</span>
+        }
+<span class="fc bfc" id="L20" title="All 2 branches covered.">        if (playerBust) {</span>
+<span class="fc" id="L21">            return GameResult.COMPUTER;</span>
+        }
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (playerScore == computerScore) {</span>
+<span class="fc" id="L24">            return GameResult.DRAW;</span>
+        }
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        return playerScore &gt; computerScore ? GameResult.PLAYER : GameResult.COMPUTER;</span>
+    }
+
+    private boolean isBust(int score) {
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        return score &gt; BLACKJACK;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

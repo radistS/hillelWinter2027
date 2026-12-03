@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="uk"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ShoeDeck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BlackJack</a> &gt; <a href="index.source.html" class="el_package">com.game.bj.deck</a> &gt; <span class="el_source">ShoeDeck.java</span></div><h1>ShoeDeck.java</h1><pre class="source lang-java linenums">package com.game.bj.deck;
+
+import com.game.bj.exception.DeckException;
+import com.game.bj.model.Card;
+import java.util.ArrayDeque;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.Objects;
+import lombok.AccessLevel;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+
+/**
+ * Deck of cards in a fixed order. The first card of the collection is the top of the deck.
+ */
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+public class ShoeDeck implements Deck {
+
+    static final String EMPTY_DECK_MESSAGE = &quot;Deck is empty&quot;;
+    static final String NULL_CARD_MESSAGE = &quot;Deck must not contain null cards&quot;;
+
+    private final Deque&lt;Card&gt; cards;
+
+<span class="fc bfc" id="L24" title="All 2 branches covered.">    public static ShoeDeck of(@NonNull Collection&lt;Card&gt; cards) {</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (cards.stream().anyMatch(Objects::isNull)) {</span>
+<span class="fc" id="L26">            throw new DeckException(NULL_CARD_MESSAGE);</span>
+        }
+<span class="fc" id="L28">        return new ShoeDeck(new ArrayDeque&lt;&gt;(cards));</span>
+    }
+
+    @Override
+    public Card dealCard() {
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (cards.isEmpty()) {</span>
+<span class="fc" id="L34">            throw new DeckException(EMPTY_DECK_MESSAGE);</span>
+        }
+<span class="fc" id="L36">        return cards.pollFirst();</span>
+    }
+
+    @Override
+    public int size() {
+<span class="fc" id="L41">        return cards.size();</span>
+    }
+
+    @Override
+    public boolean isEmpty() {
+<span class="fc" id="L46">        return cards.isEmpty();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

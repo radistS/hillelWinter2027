@@ -1,8 +1,7 @@
 package com.game.bj.exception;
 
-public class DeckException extends RuntimeException {
+import lombok.experimental.StandardException;
 
-    public DeckException(String message) {
-        super(message);
-    }
+@StandardException
+public class DeckException extends RuntimeException {
 }
